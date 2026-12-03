@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Simply Poker</title>
+<meta name="theme-color" content="#0f4a3c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Simply Poker">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap">
+<style>
+:root{--bg:#e9efe9;--ink:#12261f;--panel:#fff;--muted:#5b6f66;--cw:clamp(50px,15vw,66px);--felt:#0f4a3c;--felt2:#0b382d;--gold:#e9b949;--coral:#e0563f;--btn:#12261f;--btntxt:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#08130f;--ink:#e8f1ec;--panel:#12261f;--muted:#8fa89c;--btn:#e8f1ec;--btntxt:#08130f}}
+:root[data-theme="dark"]{--bg:#08130f;--ink:#e8f1ec;--panel:#12261f;--muted:#8fa89c;--btn:#e8f1ec;--btntxt:#08130f}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
+.app{max-width:480px;margin:0 auto;padding:12px}
+header{display:flex;justify-content:space-between;align-items:flex-end;padding:4px 4px 10px}
+header small{display:block;color:var(--muted);font-size:13px}
+.big{font:800 34px/1 Fraunces,Georgia,serif}
+.table{background:radial-gradient(ellipse at 50% 40%,var(--felt),var(--felt2));border-radius:28px;padding:16px 10px;color:#f4f1e6;text-align:center;border:6px solid #3b2a1c}
+.who{font:600 14px Fraunces,Georgia,serif;opacity:.85;margin-bottom:6px}
+.cards{display:flex;justify-content:center;gap:6px;min-height:calc(var(--cw)*1.4)}
+.card{position:relative;width:var(--cw);aspect-ratio:5/7;font:800 calc(var(--cw)/5)/1 Fraunces,Georgia,serif;border-radius:calc(var(--cw)/12);color:#151515;overflow:hidden;text-align:left;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 .4 0 0 0 0 .35 0 0 0 0 .25 0 0 0 .1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),linear-gradient(150deg,#fffefa,#eee6d1);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),inset 0 2px 3px rgba(255,255,255,.9),0 1px 1px rgba(0,0,0,.35),0 6px 12px rgba(0,0,0,.45)}
+.card::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,rgba(255,255,255,.55) 46%,transparent 60%);pointer-events:none}
+.cn{position:absolute;left:.25em;top:.25em;display:flex;flex-direction:column;align-items:center;line-height:1}
+.cn b{font-size:1em}.cn span{font-size:.8em;font-weight:600}
+.cn.br{left:auto;right:.25em;top:auto;bottom:.25em;transform:rotate(180deg)}
+.fc{position:absolute;inset:0}
+.pip{position:absolute;transform:translate(-50%,-50%);font-size:1.3em;line-height:1;font-weight:400}
+.pip.s1{font-size:1.05em}.pip.s2{font-size:.95em}
+.pip.fl{transform:translate(-50%,-50%) rotate(180deg)}
+.pip.ace{font-size:3.2em}
+.court{position:absolute;left:27%;right:27%;top:13%;bottom:13%;border:.07em solid currentColor;border-radius:.3em;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(233,185,73,.4),rgba(255,255,255,0) 45%,rgba(30,60,140,.2))}
+.court b{font-size:2em;line-height:1;font-weight:400}.court u{text-decoration:none;font-size:1em;font-weight:400}
+
+.card.red{color:#c8242b}
+.card.down{background:#f6f1e4}
+.card.down::after{opacity:.5}
+.bk{position:absolute;inset:6%;border-radius:calc(var(--cw)/16);background:repeating-linear-gradient(45deg,transparent 0 .3em,rgba(255,255,255,.22) .3em .38em),repeating-linear-gradient(-45deg,transparent 0 .3em,rgba(255,255,255,.22) .3em .38em),radial-gradient(circle at 50% 50%,#9b1c31,#661224);box-shadow:inset 0 0 0 .12em #f6f1e4,inset 0 0 0 .2em #9b1c31}
+.card.deal{animation:deal .35s ease-out}
+@keyframes deal{from{transform:translateY(-34px) rotate(-6deg);opacity:0}}
+.mid{margin:14px 0;display:flex;flex-direction:column;gap:12px;align-items:center}
+.pot{font:600 15px Fraunces,Georgia,serif}.pot b{color:var(--gold);font-size:26px}
+.deck{width:34px;height:46px;border-radius:6px;background:repeating-linear-gradient(45deg,#7a2a2a 0 5px,#5c1c1c 5px 10px);border:2px solid #fbf8ef;display:inline-block;vertical-align:middle;margin-right:10px}
+.deck.shuffle{animation:sh .25s infinite alternate}
+@keyframes sh{from{transform:rotate(-12deg) translateX(-5px)}to{transform:rotate(12deg) translateX(5px)}}
+.handname{min-height:22px;margin-top:8px;color:var(--gold);font:600 15px Fraunces,Georgia,serif}
+#msg{margin:12px 4px;min-height:44px;font-size:17px;font-weight:600}
+#actions{display:flex;flex-wrap:wrap;gap:8px;padding:0 4px 16px}
+button{flex:1 1 28%;min-height:50px;border:0;border-radius:14px;background:var(--btn);color:var(--btntxt);font:700 16px system-ui,sans-serif;cursor:pointer}
+button:active{transform:scale(.97)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.fold{background:transparent;color:var(--coral);border:2px solid var(--coral)}
+button.go{background:var(--gold);color:#2a1e00}
+.lbl{flex:1 0 100%;color:var(--muted);font-size:14px}
+@media (min-width:700px){:root{--cw:104px}.app{max-width:760px}.cards{gap:12px}.table{padding:28px 20px;border-radius:44px;border-width:10px}.who{font-size:18px}#msg{font-size:20px}button{font-size:18px;min-height:58px}.big{font-size:44px}.mid{gap:22px;margin:24px 0}.handname{font-size:19px}}
+@media (min-width:900px){:root{--cw:clamp(96px,min(10.5vw,13vh),138px)}.app{max-width:1180px;display:grid;grid-template-columns:minmax(0,1fr) 340px;grid-template-rows:auto auto 1fr;column-gap:24px;padding:20px}.table{grid-column:1;grid-row:1/span 3}header,#msg,#actions{grid-column:2}header{flex-direction:column;align-items:flex-start;gap:12px;padding-top:0}header div:last-child{text-align:left!important}#actions{align-content:flex-start}button{flex:1 1 40%}}
+@media (orientation:landscape) and (max-height:620px){:root{--cw:clamp(38px,12.4vh,84px)}.app{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,300px);grid-template-rows:auto auto 1fr;column-gap:14px;padding:8px max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px))}.table{grid-column:1;grid-row:1/span 3;padding:8px;border-width:5px;border-radius:24px}header,#msg,#actions{grid-column:2}header{flex-direction:column;align-items:flex-start;gap:2px;padding:0}header div:last-child{text-align:left!important}.big{font-size:26px}.who{font-size:12px;margin-bottom:2px}.mid{margin:6px 0;gap:6px}.pot b{font-size:20px}.handname{min-height:16px;margin-top:2px;font-size:13px}#msg{font-size:15px;margin:6px 0;min-height:0}button{min-height:42px;font-size:15px}#actions{align-content:flex-start;padding-bottom:0}}
+@media (min-width:900px),(orientation:landscape) and (max-height:620px){.app{display:grid;max-width:none;grid-template-areas:"t h" "t m" "t a";grid-template-rows:auto auto 1fr}.table{grid-area:t}header{grid-area:h}#msg{grid-area:m}#actions{grid-area:a}}
+@media (min-width:900px){.app{grid-template-columns:minmax(0,1fr) clamp(280px,28vw,420px);column-gap:24px;align-items:start;min-height:100vh;padding:16px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px))}.table{align-self:stretch;display:flex;flex-direction:column;justify-content:space-evenly}}
+@media (min-width:900px) and (min-height:621px){:root{--cw:clamp(96px,min(11vw,15vh),170px)}}
+@media (max-width:899px) and (min-height:621px){:root{--cw:clamp(44px,min(17vw,calc((100dvh - 360px)/4.2)),130px)}.app{display:flex;flex-direction:column;height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));max-width:760px;padding:8px 12px}header{flex:none;padding:0 4px 6px}.table{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly;padding:10px}.mid{margin:0;gap:10px}#msg{flex:none;margin:8px 4px;min-height:72px;font-size:17px}#actions{flex:none;padding-bottom:6px;min-height:224px;align-content:flex-start}}
+@media (min-width:900px),(orientation:landscape) and (max-height:620px){.app{height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));min-height:0}.table{min-height:0}}
+button.wide{flex:1 1 100%}button.half{flex:1 1 45%}
+@media (max-width:899px) and (min-height:621px) and (max-height:860px){header{padding:0 4px 4px}header small{font-size:11px}.big{font-size:28px}header b{font-size:15px}.table{padding:6px}.who{font-size:12px;margin-bottom:2px}.mid{gap:4px}.pot{font-size:13px}.pot b{font-size:20px}.deck{width:24px;height:33px;margin-right:6px}.handname{min-height:16px;margin-top:2px;font-size:13px}#msg{min-height:44px;font-size:15px;margin:6px 4px}#actions{min-height:104px;gap:6px;padding-bottom:4px}.lbl{display:none}button{min-height:46px;font-size:15px;border-radius:12px;flex:1 1 20%}button.wide{flex:1 1 100%}button.half{flex:1 1 45%}}
+@media (prefers-reduced-motion:reduce){.card.deal,.deck.shuffle{animation:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+<div><small>Your bankroll</small><span class="big" id="chips">$100</span></div>
+<div style="text-align:right"><small>Best run</small><b id="best">$100</b></div>
+</header>
+<section class="table">
+<div class="who">Dealer</div>
+<div class="cards" id="dc"></div>
+<div class="mid">
+<div class="cards" id="board"></div>
+<div class="pot"><span class="deck" id="deck"></span>Pot <b id="pot">$0</b></div>
+</div>
+<div class="who">You</div>
+<div class="cards" id="pc"></div>
+<div class="handname" id="hand"></div>
+</section>
+<div id="msg"></div>
+<div id="actions"></div>
+</div>
+<script>
+const $=id=>document.getElementById(id), sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const SU='♠♥♦♣', RK={11:'J',12:'Q',13:'K',14:'A'}, NAMES=['High Card','Pair','Two Pair','Three of a Kind','Straight','Flush','Full House','Four of a Kind','Straight Flush'];
+let chips=100,best=100,deck,pH=[],dH=[],board=[],pot=0,pBet=0,dBet=0,stage=0,rs=0,busy=false,reveal=false;
+try{best=Math.max(100,+localStorage.getItem('pokerBest')||100)}catch(e){}
+
+function score5(cs){
+ const r=cs.map(c=>c.r).sort((a,b)=>b-a),fl=cs.every(c=>c.s===cs[0].s),cnt={};
+ r.forEach(x=>cnt[x]=(cnt[x]||0)+1);
+ const g=Object.keys(cnt).map(Number).sort((a,b)=>cnt[b]-cnt[a]||b-a);
+ let st=false,hi=r[0];
+ if(g.length===5){if(r[0]-r[4]===4)st=true;else if(r[0]===14&&r[1]===5){st=true;hi=5}}
+ const sh=g.map(x=>cnt[x]).join('');
+ const cat=st&&fl?8:sh==='41'?7:sh==='32'?6:fl?5:st?4:sh==='311'?3:sh==='221'?2:sh==='2111'?1:0;
+ const tb=st?[hi]:g; let s=cat; for(let i=0;i<5;i++)s=s*15+(tb[i]||0); return s;
+}
+function best7(cs){
+ let b=0,n=cs.length;
+ for(let a=0;a<n;a++)for(let c=a+1;c<n;c++){const h=cs.filter((_,i)=>i!==a&&i!==c);if(h.length===5)b=Math.max(b,score5(h))}
+ return b;
+}
+const catOf=s=>Math.floor(s/15**5);
+
+const L=34,C=50,R=66,PIPS={2:[[C,14],[C,86]],3:[[C,14],[C,50],[C,86]],4:[[L,14],[R,14],[L,86],[R,86]],5:[[L,14],[R,14],[C,50],[L,86],[R,86]],6:[[L,14],[R,14],[L,50],[R,50],[L,86],[R,86]],7:[[L,14],[R,14],[C,32],[L,50],[R,50],[L,86],[R,86]],8:[[L,14],[R,14],[C,32],[L,50],[R,50],[C,68],[L,86],[R,86]],9:[[L,14],[R,14],[L,38],[R,38],[C,50],[L,62],[R,62],[L,86],[R,86]],10:[[L,14],[R,14],[C,26],[L,38],[R,38],[L,62],[R,62],[C,74],[L,86],[R,86]]};
+function faceHTML(c){
+ const r=RK[c.r]||c.r,s=SU[c.s];let mid;
+ if(c.r>=11&&c.r<=13)mid=`<div class="court"><b>${{11:'♞',12:'♛',13:'♚'}[c.r]}</b><u>${s}</u></div>`;
+ else if(c.r===14)mid=`<div class="pip ace" style="left:50%;top:50%">${s}</div>`;
+ else mid=PIPS[c.r].map(([x,y])=>{const y2=20+(y-14)*.833;return `<div class="pip${y>50?' fl':''}${c.r>8?' s2':c.r>6?' s1':''}" style="left:${x}%;top:${y2}%">${s}</div>`}).join('');
+ return `<div class="cn"><b>${r}</b><span>${s}</span></div><div class="cn br"><b>${r}</b><span>${s}</span></div><div class="fc">${mid}</div>`;
+}
+function cardEl(c,down,anim){
+ const d=document.createElement('div');
+ d.dataset.k=down?'x':c.r+'-'+c.s;
+ d.className='card'+(down?' down':'')+((c.s===1||c.s===2)?' red':'')+(anim?' deal':'');
+ d.innerHTML=down?'<i class="bk"></i>':faceHTML(c);
+ return d;
+}
+function sync(el,arr,hide){
+ while(el.children.length>arr.length)el.lastChild.remove();
+ arr.forEach((c,i)=>{const k=hide?'x':c.r+'-'+c.s,n=el.children[i];
+  if(n&&n.dataset.k===k)return;
+  const e=cardEl(c,hide,!n); n?n.replaceWith(e):el.append(e)});
+}
+function render(){
+ $('chips').textContent='$'+chips; $('pot').textContent='$'+pot; $('best').textContent='$'+best;
+ sync($('dc'),dH,!reveal); sync($('pc'),pH,false); sync($('board'),board,false);
+ $('hand').textContent=(pH.length&&board.length>=3)?'You have: '+NAMES[catOf(best7(pH.concat(board)))]:'';
+}
+const say=t=>$('msg').textContent=t;
+function btn(label,fn,cls){const b=document.createElement('button');b.textContent=label;if(cls)b.className=cls;b.onclick=fn;$('actions').append(b)}
+function lbl(t){const d=document.createElement('div');d.className='lbl';d.textContent=t;$('actions').append(d)}
+const clear=()=>$('actions').innerHTML='';
+
+function newGame(){chips=100;pH=[];dH=[];board=[];pot=0;reveal=false;render();anteScreen()}
+function anteScreen(){
+ busy=false;clear();pH=[];dH=[];board=[];pot=0;reveal=false;render();
+ say('Place your ante. The dealer matches it.');
+ const opts=[5,10,25].filter(a=>a<=chips); if(chips<25)opts.push(chips);
+ [...new Set(opts)].forEach(a=>btn(a===chips&&chips<25?'All in $'+a:'$'+a,()=>deal(a),'go'));
+}
+async function deal(ante){
+ clear();chips-=ante;pot=ante*2;stage=0;
+ deck=[];for(let s=0;s<4;s++)for(let r=2;r<=14;r++)deck.push({r,s});
+ for(let i=51;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
+ render();say('Dealer is shuffling…');$('deck').classList.add('shuffle');await sleep(1400);$('deck').classList.remove('shuffle');
+ say('Dealing…');
+ for(let i=0;i<4;i++){(i%2?dH:pH).push(deck.pop());render();await sleep(350)}
+ startRound();
+}
+async function startRound(){
+ pBet=dBet=0;rs=0;busy=false;
+ const names=['Pre-flop','Flop','Turn','River'];
+ if(chips===0){say('All in! Dealer runs out the board…');await sleep(1200);return endRound()}
+ say(names[stage]+': your move.');showActions();
+}
+function showActions(){
+ clear();busy=false;const diff=dBet-pBet,facing=diff>0;
+ if(facing){
+  btn('Fold',()=>act('fold'),'fold half');
+  btn('Call $'+Math.min(diff,chips),()=>act('call'),'half');
+  if(rs<2&&chips>diff){lbl('Or raise by:');raiseBtns(chips-diff,'raise')}
+ }else{
+  btn('Check',()=>act('check'),'wide');lbl('Or bet:');raiseBtns(chips,'bet');
+ }
+}
+function raiseBtns(max,type){
+ [10,25,50].filter(a=>a<max).forEach(a=>btn('$'+a,()=>act(type,a)));
+ btn('All in $'+max,()=>act(type,max),'go');
+}
+async function act(type,amt){
+ if(busy)return;busy=true;clear();const diff=dBet-pBet;
+ if(type==='fold'){say('You fold.');return finish('d','You folded.')}
+ if(type==='check'){say('You check.');return dealerTurn()}
+ if(type==='call'){
+  const pay=Math.min(diff,chips);chips-=pay;pot+=pay;pBet+=pay;
+  if(pay<diff){const back=diff-pay;pot-=back;dBet-=back}
+  render();say('You call $'+pay+'.');await sleep(600);return endRound();
+ }
+ const total=diff+amt;chips-=total;pot+=total;pBet=dBet+amt;rs++;render();
+ say('You '+type+' $'+amt+'.');return dealerTurn();
+}
+function strength(){
+ let s;
+ if(!board.length){
+  const [a,b]=dH.map(c=>c.r).sort((x,y)=>y-x);
+  s=a===b?.55+a/14*.4:(a+b)/28*.6+(dH[0].s===dH[1].s?.06:0)+(a-b<=2?.04:0);
+ }else{
+  const c=catOf(best7(dH.concat(board)));
+  s=[.22,.52,.72,.82,.88,.9,.95,.98,1][c];
+  if(c===0)s+=Math.max(dH[0].r,dH[1].r)/14*.1;
+ }
+ return s+(Math.random()-.5)*.2;
+}
+async function dealerTurn(){
+ await sleep(900);const s=strength(),r=Math.random();
+ if(pBet>dBet){
+  const diff=pBet-dBet,odds=diff/(pot+diff);
+  if(s<odds*.9+.12&&r>.07){say('Dealer folds.');return finish('p','Dealer folded.')}
+  if(s>.78&&rs<2&&chips>0&&r<.55){
+   const amt=Math.min(s>.9?25:10,chips);pot+=diff+amt;dBet=pBet+amt;rs++;render();
+   say('Dealer raises $'+amt+'.');return showActions();
+  }
+  pot+=diff;dBet=pBet;render();say('Dealer calls $'+diff+'.');await sleep(700);return endRound();
+ }
+ if(chips>0&&((s>.62&&r<.7)||r<.1)){
+  const amt=Math.min(s>.8?25:10,chips);pot+=amt;dBet=pBet+amt;rs++;render();
+  say('Dealer bets $'+amt+'.');return showActions();
+ }
+ say('Dealer checks.');await sleep(700);endRound();
+}
+async function endRound(){
+ stage++;
+ if(stage===4)return showdown();
+ const n=stage===1?3:1;
+ for(let i=0;i<n;i++){board.push(deck.pop());render();await sleep(450)}
+ startRound();
+}
+async function showdown(){
+ reveal=true;render();await sleep(500);
+ const p=best7(pH.concat(board)),d=best7(dH.concat(board));
+ const info=`You: ${NAMES[catOf(p)]}. Dealer: ${NAMES[catOf(d)]}.`;
+ finish(p>d?'p':p<d?'d':'t',info);
+}
+function finish(res,info){
+ clear();busy=true;const was=pot;
+ if(res==='p')chips+=pot;else if(res==='t')chips+=Math.floor(pot/2);
+ pot=0;render();
+ say((res==='p'?`You win $${was}! `:res==='d'?'Dealer wins. ':'Split pot. ')+info);
+ if(chips>best){best=chips;try{localStorage.setItem('pokerBest',best)}catch(e){}}
+ render();
+ if(chips<=0)btn('Out of chips. Start over with $100',newGame,'go');
+ else btn('Next hand',anteScreen,'go');
+}
+function fit(){
+ const t=document.querySelector('.table'),r=document.documentElement.style;
+ const gap=parseFloat(getComputedStyle($('board')).columnGap)||6;
+ let w=Math.min(170,(t.clientWidth-44-4*gap)/5);
+ r.setProperty('--cw',w+'px');
+ while(t.scrollHeight>t.clientHeight+1&&w>34){w-=2;r.setProperty('--cw',w+'px')}
+}
+let fq;const fitSoon=()=>{cancelAnimationFrame(fq);fq=requestAnimationFrame(fit)};
+addEventListener('resize',fitSoon);
+try{new ResizeObserver(fitSoon).observe(document.querySelector('.app'));document.fonts.ready.then(fitSoon)}catch(e){}
+fit();
+anteScreen();
+if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
